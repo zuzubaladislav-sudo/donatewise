@@ -739,7 +739,8 @@
    * Router
    * ------------------------------------------------------------------ */
   function render() {
-    const h = location.hash.replace(/^#\/?/, "");
+    // Only "#/..." hashes are app routes; anything else (e.g. Telegram launch data) means home.
+    const h = location.hash.indexOf("#/") === 0 ? location.hash.slice(2) : "";
     const [route, param] = h.split("/");
     $$(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === route));
     if (inTelegram) { try { route ? TG.BackButton.show() : TG.BackButton.hide(); } catch (e) {} }
@@ -773,6 +774,11 @@
   // Expose a tiny API for automated tests
   window.DW = { recommend: recommend, fromSlider: fromSlider, toSlider: toSlider, impactSentence: impactSentence, state: () => S, inTelegram: inTelegram };
 
+  // Telegram opens Mini Apps with launch data in the hash (#tgWebAppData=...). The SDK has
+  // already read it, so clear it and start on the home page instead of "Page not found".
+  if (location.hash && location.hash.indexOf("#/") !== 0) {
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { location.hash = "#/"; }
+  }
   // Telegram deep link: t.me/<bot>/<app>?startapp=charity_amf → open that profile
   if (inTelegram && TG.initDataUnsafe && TG.initDataUnsafe.start_param && !location.hash) {
     const sp = String(TG.initDataUnsafe.start_param);
