@@ -24,7 +24,7 @@ Creating a bot gives you a secret token, so this part has to be done by you in T
    - Title: `DONATEWISE`
    - Description: `A smarter way to give. Discover trustworthy international charities.`
    - Photo: any 640×360 image (optional)
-   - **Web App URL:** the live site URL (for example `https://<your-github-username>.github.io/donatewise/`)
+   - **Web App URL:** the live site URL `https://zuzubaladislav-sudo.github.io/donatewise/`
    - Short name: `donatewise`
    Your Mini App link will be `https://t.me/<your_bot_username>/donatewise`.
 3. Optional: add a menu button that opens the app from the chat.

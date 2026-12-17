@@ -35,6 +35,9 @@ Open `index.html` in a browser, or serve the folder:
 python -m http.server 8080
 ```
 
+## Live site
+https://zuzubaladislav-sudo.github.io/donatewise/
+
 ## Hosting
 Deployed with GitHub Pages from the `main` branch (root). Any static host works.
 
