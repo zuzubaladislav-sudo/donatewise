@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DONATEWISE — A smarter way to give</title>
+  <meta name="description" content="DONATEWISE helps you discover trustworthy international charities, explore independent evaluations and financial reports, estimate your impact, and give directly on official donation pages.">
+  <meta name="theme-color" content="#1f3d2b">
+  <meta property="og:title" content="DONATEWISE — A smarter way to give">
+  <meta property="og:description" content="Give thoughtfully. Know where your money goes.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Official Telegram Web Apps SDK (https://core.telegram.org/bots/webapps). Harmless outside Telegram. -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <a class="sr-only" href="#app">Skip to content</a>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/" aria-label="DONATEWISE home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#1f3d2b"/><path d="M16 24.5c-4.8-3.1-8-6.2-8-9.9A4.4 4.4 0 0 1 16 12a4.4 4.4 0 0 1 8 2.6c0 3.7-3.2 6.8-8 9.9Z" fill="#9db59f"/><path d="M16 24.5V13.4M16 18.2c1.6-1.6 3.3-2.3 5-2.3" stroke="#f8f5ec" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        <span class="brand-name">DONATEWISE</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#/directory" data-nav="directory" class="hide-sm">Directory</a>
+        <a href="#/method" data-nav="method" class="hide-sm">How we verify</a>
+        <a href="#/journey" data-nav="journey" class="nav-progress" aria-label="My giving journey">
+          <svg class="ring" viewBox="0 0 30 30" aria-hidden="true"><circle class="bg" cx="15" cy="15" r="11"/><circle class="fg" id="navRing" cx="15" cy="15" r="11" stroke-dasharray="69.1" stroke-dashoffset="69.1"/></svg>
+          <span id="navPct">0%</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer>
+    <div class="foot">
+      <div>
+        <a class="brand" href="#/"><span class="brand-name">DONATEWISE</span></a>
+        <div>A smarter way to give. Give thoughtfully. Know where your money goes.</div>
+        <p class="small">DONATEWISE is an independent discovery guide. It is not a charity, does not collect or process donations, and is not a certification authority. Ratings belong to the evaluators who publish them; always confirm current information at the linked source before giving. Photography is illustrative and does not depict specific programmes.</p>
+        <div class="project-id">ND CAS PROJECT</div>
+      </div>
+      <div>
+        <div class="foot-links">
+          <a href="#/cause">Find my charity</a>
+          <a href="#/directory">Charity directory</a>
+          <a href="#/method">How we verify</a>
+          <a href="#/journey">My giving journey</a>
+        </div>
+        <p class="small" style="margin-top:14px">No accounts. No tracking. No personal data. Your choices and progress are stored only on this device.</p>
+        <p class="small">© <span id="year"></span> DONATEWISE · ND CAS PROJECT</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+  <script src="js/photos.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

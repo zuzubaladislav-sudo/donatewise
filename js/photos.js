@@ -1,0 +1,1 @@
+window.DW_PHOTOS = {};

@@ -1,0 +1,5 @@
+# Never commit secrets (e.g. Telegram bot tokens)
+.env
+*.token
+secrets*
+node_modules/

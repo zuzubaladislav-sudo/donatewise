@@ -1,0 +1,9 @@
+{
+  "name": "DONATEWISE — A smarter way to give",
+  "short_name": "DONATEWISE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f5ec",
+  "theme_color": "#1f3d2b",
+  "icons": [{ "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
