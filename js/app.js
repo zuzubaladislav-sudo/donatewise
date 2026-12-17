@@ -24,7 +24,8 @@
    * Telegram Mini App integration
    * ------------------------------------------------------------------ */
   const TG = (window.Telegram && window.Telegram.WebApp) || null;
-  const inTelegram = !!(TG && TG.initData !== undefined && TG.platform && TG.platform !== "unknown");
+  // Real Telegram clients always pass non-empty initData; outside Telegram the SDK leaves it empty.
+  const inTelegram = !!(TG && typeof TG.initData === "string" && TG.initData.length > 0);
   let mainButtonHandler = null;
   if (inTelegram) {
     document.body.classList.add("tg");
@@ -405,6 +406,8 @@
   function viewCause() {
     app.innerHTML =
       '<section class="view flow">' + stepper(1) +
+      '<div class="intro-card"><div class="intro-text"><strong>DONATEWISE</strong> helps you find trustworthy international charities. Pick a cause, set a budget, and we’ll recommend about three organizations — with independent ratings, financial reports, an impact estimate and a link to give on their official website.</div>' +
+      '<div class="intro-steps"><span><b>1</b> Cause</span><span><b>2</b> Budget</span><span><b>3</b> Your charities</span></div></div>' +
       '<span class="eyebrow">Step 1 of 3 · Your cause</span><h1>Who would you like to help today?</h1>' +
       '<p class="lead">Choose the cause closest to your heart. You can refine it further below.</p>' +
       '<div class="cause-grid" role="radiogroup" aria-label="Causes">' +
