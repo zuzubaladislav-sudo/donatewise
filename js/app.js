@@ -191,8 +191,9 @@
       }
       // related-cause bridge: tags shared across categories (e.g. wildlife ↔ biodiversity)
       if (c.category !== cause) {
-        const bridge = (D.bridges[cause] || []).filter((t) => c.tags.includes(t));
-        if (bridge.length) { score += 20 + 10 * bridge.length; reasons.push("its work also supports " + catById(cause).name.toLowerCase()); }
+        const br = D.bridges[cause] || { tags: [] };
+        const bridge = br.tags.filter((t) => c.tags.includes(t));
+        if (bridge.length) { score += 20 + 10 * bridge.length + (c.tags.includes("advocacy") ? 2 : 0); reasons.push("a related cause: " + br.reason); }
       }
       // strength of independent evidence
       score += c.evidenceScore * 6;
@@ -293,7 +294,7 @@
     const slides = images.map((im, i) =>
       '<figure class="car-slide" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + " of " + images.length + '">' +
       '<img src="' + esc(imgUrl(im.url, 1400)) + '" alt="' + esc(im.alt) + '" ' + (i === 0 ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" onerror="this.style.visibility=\'hidden\'">' +
-      "<figcaption>" + esc(im.alt) + (im.credit ? " · Photo: " + esc(im.credit) + " / Unsplash" : "") + "</figcaption></figure>"
+      "<figcaption>" + esc(im.alt) + (im.credit ? " · Photo: " + esc(im.credit) + (im.url.indexOf("unsplash") !== -1 ? " / Unsplash" : " / Wikimedia Commons") : "") + "</figcaption></figure>"
     ).join("");
     const dots = images.map((_, i) => '<button type="button" aria-label="Show photo ' + (i + 1) + '"' + (i === 0 ? ' class="on"' : "") + "></button>").join("");
     return '<div class="carousel" aria-roledescription="carousel" aria-label="Photos illustrating ' + esc(name) + '\'s cause">' +
@@ -540,7 +541,8 @@
       '<div class="profile-grid"><div>' +
       '<div class="profile-head"><div class="badge-row">' + statusTag(c) + '<span class="tag">' + esc(cat.name) + "</span>" +
       c.tags.map((t) => '<span class="tag" style="background:var(--white)">' + esc(subName(t)) + "</span>").join("") + "</div>" +
-      "<h1>" + esc(c.name) + '</h1><p class="tagline">' + esc(c.tagline) + "</p></div>" +
+      "<h1>" + esc(c.name) + '</h1><p class="tagline">' + esc(c.tagline) + "</p>" +
+      '<div class="jump"><a href="#calc" data-jump="calc">Impact calculator</a><a href="#verification" data-jump="verification">Verification</a><a href="#reports" data-jump="reports">Reports</a><a href="' + esc(c.donate) + '" target="_blank" rel="noopener noreferrer" data-track="' + c.id + '" class="jump-donate">Donate ↗</a></div></div>' +
       carousel(c.images, c.name) +
       '<p class="small muted" style="margin:8px 4px 0">Illustrative photography. Images are not supplied by or affiliated with ' + esc(c.name) + ".</p>" +
 
@@ -565,7 +567,7 @@
       '<h3 style="margin:22px 0 10px;font-size:16px">Published by the organization itself</h3><div class="verif-list">' + self.map(verifItem).join("") + "</div>" +
       '<p class="small muted" style="margin-top:14px">Information last reviewed by DONATEWISE: ' + esc(D.meta.reviewed) + ". Ratings can change — always confirm at the source.</p></div>" +
 
-      '<div class="card"><h2><span class="h-ico">' + ICONS.doc + "</span>Annual & financial reports</h2><div class=\"doc-list\">" +
+      '<div class="card" id="reports"><h2><span class="h-ico">' + ICONS.doc + "</span>Annual & financial reports</h2><div class=\"doc-list\">" +
       c.reports.map((r) => '<a class="doc" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer" data-track="' + c.id + '"><span class="d-ico">' + ICONS.doc + '</span><span class="grow"><span class="d-t">' + esc(r.title) + '</span><br><span class="d-s">' + esc(r.note) + "</span></span>" + ICONS.ext + "</a>").join("") +
       "</div></div>" +
 
@@ -590,6 +592,7 @@
       "</section>";
 
     wireCarousel($(".carousel"));
+    $$("[data-jump]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); const t = document.getElementById(a.dataset.jump); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 76, behavior: "smooth" }); }));
     $("#back").addEventListener("click", () => (history.length > 1 ? history.back() : go("#/directory")));
     const r = $("#calcRange"); paintRange(r);
     let calcTouched = false;

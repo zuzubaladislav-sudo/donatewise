@@ -58,10 +58,10 @@
 
     // Tags that legitimately connect causes (used to suggest a cross-cause "Also consider")
     bridges: {
-      animals: ["biodiversity"],
-      environment: ["wildlife"],
-      health: ["medical"],
-      humanitarian: ["child"]
+      animals: { tags: ["biodiversity"], reason: "protecting habitats is one of the most direct ways to help wild animals" },
+      environment: { tags: ["wildlife"], reason: "it campaigns against wildlife exploitation, linking nature protection with animal welfare" },
+      health: { tags: ["medical"], reason: "it delivers medical care where health systems have broken down" },
+      humanitarian: { tags: ["child"], reason: "it protects children's lives in low-income regions, backed by strong independent evidence" }
     },
 
     evaluators: [

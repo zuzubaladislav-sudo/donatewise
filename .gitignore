@@ -3,3 +3,4 @@
 *.token
 secrets*
 node_modules/
+.claude/
